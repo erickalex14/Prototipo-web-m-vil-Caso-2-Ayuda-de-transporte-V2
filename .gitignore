@@ -1,0 +1,8 @@
+node_modules
+.next
+dist
+backend/data.sqlite
+backend/uploads
+frontend/public/pdf.worker.min.mjs
+*.tsbuildinfo
+backend/data.sqlite*

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual de uso · Prototipo Ayuda de Transporte (Caso 2)</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+  :root { --marca: #124a3a; --linea: #d8d5cc; --suave: #5d636b; --ambar: #fcefc7; }
+  * { box-sizing: border-box; }
+  body { font: 10.5pt/1.5 "Segoe UI", system-ui, Arial, sans-serif; color: #1d2125; max-width: 820px; margin: 0 auto; padding: 24px; }
+  h1 { font-size: 22pt; margin: 0 0 4px; color: var(--marca); }
+  h2 { font-size: 14pt; margin: 28px 0 8px; padding-bottom: 4px; border-bottom: 2px solid var(--marca); color: var(--marca); break-after: avoid; }
+  h3 { font-size: 11.5pt; margin: 18px 0 6px; break-after: avoid; }
+  p, li { margin: 0 0 6px; }
+  ul, ol { padding-left: 20px; margin: 0 0 8px; }
+  code, .mono { font-family: Consolas, "Cascadia Mono", monospace; font-size: 9.5pt; background: #f3f2ee; padding: 1px 4px; border-radius: 3px; }
+  pre { font-family: Consolas, monospace; font-size: 9.5pt; background: #f3f2ee; border: 1px solid var(--linea); padding: 8px 10px; border-radius: 4px; white-space: pre-wrap; break-inside: avoid; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 12px; font-size: 9.5pt; break-inside: avoid; }
+  th, td { border: 1px solid var(--linea); padding: 5px 7px; text-align: left; vertical-align: top; }
+  th { background: #f3f2ee; }
+  .portada { border-bottom: 4px solid var(--marca); padding-bottom: 14px; margin-bottom: 18px; }
+  .portada p { color: var(--suave); }
+  .nota { background: var(--ambar); border-left: 4px solid #c98a0b; padding: 8px 10px; margin: 8px 0 12px; break-inside: avoid; }
+  .paso { display: grid; grid-template-columns: 210px 1fr; gap: 18px; align-items: start; margin: 14px 0 18px; break-inside: avoid; }
+  .paso img { width: 210px; border: 1px solid var(--linea); border-radius: 6px; }
+  .ancha img { width: 100%; border: 1px solid var(--linea); border-radius: 6px; margin: 6px 0 4px; break-inside: avoid; }
+  .pie-img { font-size: 9pt; color: var(--suave); margin-bottom: 14px; }
+  .num { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--marca); color: #fff; font-weight: 700; font-size: 9pt; margin-right: 6px; }
+  .indice { columns: 2; font-size: 10pt; }
+  .salto { break-before: page; }
+  @media print { body { padding: 0; } a { color: inherit; text-decoration: none; } }
+</style>
+</head>
+<body>
+
+<div class="portada">
+  <h1>Manual de uso</h1>
+  <p><strong>Prototipo web móvil · Caso 2: Ayuda de transporte</strong><br>
+  Devolución, reemplazo y reenvío de una constancia ilegible · Solicitud de ejemplo SOL-2026-0412</p>
+</div>
+
+<ol class="indice">
+  <li>Qué es y quién lo usa</li>
+  <li>Instalación y arranque</li>
+  <li>Archivos de prueba</li>
+  <li>Uso como estudiante</li>
+  <li>Mensajes del sistema</li>
+  <li>Uso como validador</li>
+  <li>Pruebas con 4 usuarios</li>
+  <li>Integración del Indicador 3</li>
+  <li>Problemas frecuentes</li>
+  <li>Referencia técnica</li>
+</ol>
+
+<h2>1. Qué es y quién lo usa</h2>
+<p>Aplicación web, pensada primero para celular, que simula el trámite completo de una constancia de ayuda de transporte devuelta por ilegible: el estudiante ve la alerta, reemplaza el archivo con vista previa, el sistema valida peso y duplicado, y el estudiante reenvía. El validador revisa la nueva versión y aprueba o devuelve.</p>
+<table>
+  <tr><th>Vista</th><th>Dirección</th><th>Para qué</th></tr>
+  <tr><td>Estudiante (Valeria Mendoza, EST-2026-089)</td><td><code>/</code></td><td>Leer el motivo de la devolución, reemplazar la constancia y reenviar.</td></tr>
+  <tr><td>Validador</td><td><code>/validador</code></td><td>Revisar solicitudes asignadas, comparar versiones, aprobar o devolver.</td></tr>
+  <tr><td>Pruebas de usuario</td><td><code>/pruebas</code></td><td>Reiniciar el caso entre participantes y registrar sus resultados anónimos.</td></tr>
+</table>
+<p>No hay inicio de sesión: es un prototipo con datos ficticios. Cada vista se abre por su dirección.</p>
+
+<h2>2. Instalación y arranque</h2>
+<p><strong>Requisito:</strong> Node.js 22.5 o superior (incluye SQLite, no hay que instalar base de datos).</p>
+<p>En la carpeta del proyecto, la primera vez:</p>
+<pre>npm run install:all</pre>
+<p>Para usarlo (levanta la API en el puerto 3001 y la web en el 3000):</p>
+<pre>npm run dev</pre>
+<p>Para la presentación se puede usar la versión optimizada:</p>
+<pre>npm run build
+npm start</pre>
+<table>
+  <tr><th>Desde</th><th>Abrir</th></tr>
+  <tr><td>La misma computadora</td><td><code>http://localhost:3000</code></td></tr>
+  <tr><td>Un celular en la misma red WiFi</td><td><code>http://IP-DE-LA-PC:3000</code> (la IP se ve con <code>ipconfig</code>, “Dirección IPv4”)</td></tr>
+</table>
+<div class="nota">La primera vez Windows pregunta si permite a Node.js usar la red: elegir <strong>Permitir</strong> en redes privadas. Si el celular no abre la página, revisar que ambos equipos estén en la misma WiFi y que no sea una red de invitados.</div>
+
+<h2>3. Archivos de prueba</h2>
+<p>Están en la carpeta <code>archivos-prueba/</code>. Para usarlos en el celular, enviarlos antes al teléfono (por ejemplo por correo o WhatsApp a uno mismo) y guardarlos en Descargas.</p>
+<table>
+  <tr><th>Archivo</th><th>Qué prueba</th><th>Resultado esperado</th></tr>
+  <tr><td>constancia_transporte_borrosa.pdf</td><td>Es el original devuelto (1,7 MB)</td><td>—</td></tr>
+  <tr><td>constancia_transporte_borrosa_copia.pdf</td><td>Mismo contenido, otro nombre</td><td>Bloqueo: “No hay modificaciones en el archivo adjunto; sigue siendo la misma versión anterior”</td></tr>
+  <tr><td>foto_constancia_ultra_hd.jpg</td><td>Archivo de 9,9 MB</td><td>Rechazo por superar 5 MB</td></tr>
+  <tr><td>constancia_transporte_legible_2026.pdf</td><td>Archivo válido y distinto</td><td>“Nuevo documento cargado correctamente” y paso a reenviar</td></tr>
+</table>
+<p>Para regenerarlos: <code>npm run archivos-prueba</code> (la foto necesita ffmpeg instalado).</p>
+
+<h2 class="salto">4. Uso como estudiante</h2>
+
+<div class="paso">
+  <img src="img/01-inicio.jpg" alt="Pantalla inicial con alerta">
+  <div>
+    <h3><span class="num">1</span>Alerta de devolución (Indicador 1)</h3>
+    <p>Al abrir la aplicación aparece arriba una franja amarilla con una sola oración: el motivo por el que se devolvió la constancia.</p>
+    <p>Debajo se ve la solicitud SOL-2026-0412 con su estado <em>Devuelta para corrección</em>, los datos del beneficio y el historial del trámite.</p>
+    <p>Tocar <strong>Reemplazar archivo</strong>.</p>
+  </div>
+</div>
+
+<div class="paso">
+  <img src="img/02-modulo.jpg" alt="Módulo de carga">
+  <div>
+    <h3><span class="num">2</span>Módulo de reemplazo</h3>
+    <p>Se abre directamente la pantalla de carga, sin pasar por menús. Arriba se ven los tres pasos del trámite: elegir archivo, revisar y reenviar.</p>
+    <ul>
+      <li><strong>Elegir archivo</strong>: abre el explorador del dispositivo (PDF, JPG o PNG).</li>
+      <li><strong>Tomar foto</strong>: solo en celular, abre la cámara trasera.</li>
+      <li>En computadora también se puede <strong>arrastrar</strong> el archivo al recuadro.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="paso">
+  <img src="img/05-exito.jpg" alt="Vista previa y archivo válido">
+  <div>
+    <h3><span class="num">3</span>Vista previa y control (Indicador 2A)</h3>
+    <p>Apenas se elige el archivo se muestra su contenido real (la primera página si es PDF, la imagen si es foto). Si el PDF tiene varias páginas aparecen flechas para recorrerlas.</p>
+    <ul>
+      <li>El botón rojo <strong>X</strong> (esquina superior derecha) quita el archivo con un toque.</li>
+      <li><strong>Cambiar archivo</strong> (abajo) permite elegir otro sin salir de la pantalla.</li>
+      <li>La pestaña <strong>Documento devuelto</strong> muestra el archivo anterior para comparar.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="paso">
+  <img src="img/03-duplicado.jpg" alt="Aviso de archivo repetido">
+  <div>
+    <h3><span class="num">4</span>Validación automática (Indicador 2B)</h3>
+    <p>Sin que el estudiante haga nada, el sistema revisa en segundo plano:</p>
+    <ol>
+      <li>Que sea PDF, JPG o PNG.</li>
+      <li>Que pese 5 MB o menos.</li>
+      <li>Que sea distinto al archivo devuelto: compara el tamaño en bytes y, si coincide, la huella SHA-256 del contenido.</li>
+    </ol>
+    <p>Si algo falla aparece el aviso en rojo encima de la vista previa y no se puede avanzar. La validación se repite en el servidor antes de guardar. En pantalla nunca se muestran hashes ni términos técnicos.</p>
+    <p><strong>Cómo corregir:</strong> tocar la X o <em>Cambiar archivo</em> y elegir un documento distinto y legible.</p>
+  </div>
+</div>
+
+<div class="paso">
+  <img src="img/04-peso.jpg" alt="Aviso de tamaño">
+  <div>
+    <h3>Archivo demasiado grande</h3>
+    <p>Si el archivo pasa de 5 MB se rechaza y se explica qué hacer: adjuntar uno comprimido o escaneado dentro del límite.</p>
+    <p>Con un archivo válido aparece en verde <strong>“Nuevo documento cargado correctamente”</strong> y el enlace <em>Continuar al reenvío</em>.</p>
+  </div>
+</div>
+
+<div class="paso">
+  <img src="img/06-reenviar.jpg" alt="Confirmación de reenvío">
+  <div>
+    <h3><span class="num">5</span>Reenviar (Indicador 3)</h3>
+    <p>Debajo de la vista previa aparece el resumen: solicitud, nombre del nuevo documento, tamaño y versión.</p>
+    <p>Tocar <strong>Reenviar solicitud</strong>. La solicitud pasa a <em>En revisión</em> y el archivo nuevo queda como versión vigente.</p>
+  </div>
+</div>
+
+<div class="paso">
+  <img src="img/07-comprobante.jpg" alt="Comprobante">
+  <div>
+    <h3><span class="num">6</span>Comprobante</h3>
+    <p>Se muestra el código de comprobante (por ejemplo <span class="mono">SOL-2026-0412-V2</span>), la fecha, el documento enviado y el estado. <em>Volver a Mis trámites</em> regresa al inicio, donde ya no aparece la alerta.</p>
+  </div>
+</div>
+
+<h2 class="salto">5. Mensajes del sistema</h2>
+<table>
+  <tr><th>Situación</th><th>Mensaje</th><th>Qué hacer</th></tr>
+  <tr><td>Archivo válido y distinto</td><td>Nuevo documento cargado correctamente</td><td>Reenviar la solicitud.</td></tr>
+  <tr><td>Mismo archivo que el devuelto</td><td>No hay modificaciones en el archivo adjunto; sigue siendo la misma versión anterior</td><td>Quitar con la X o Cambiar archivo; elegir otro documento.</td></tr>
+  <tr><td>Más de 5 MB</td><td>El archivo supera el tamaño máximo permitido (5 MB). Adjunta un archivo comprimido o escaneado de 5 MB o menos.</td><td>Comprimir o escanear de nuevo.</td></tr>
+  <tr><td>Formato distinto (Word, ZIP…)</td><td>Formato no admitido. Sube la constancia en PDF, JPG o PNG.</td><td>Exportar a PDF o tomar una foto.</td></tr>
+  <tr><td>Sin conexión con el servidor</td><td>No se pudo conectar con el servidor…</td><td>Revisar que <code>npm run dev</code> siga abierto y la WiFi.</td></tr>
+</table>
+
+<h2>6. Uso como validador</h2>
+<div class="ancha">
+  <img src="img/08-validador.jpg" alt="Panel del validador">
+  <p class="pie-img">Panel del validador comparando la versión devuelta (v1) con la nueva (v2).</p>
+</div>
+<ol>
+  <li>Entrar a <code>/validador</code> (o el enlace discreto <em>Acceso validador</em> al pie de la vista estudiante).</li>
+  <li>A la izquierda está la bandeja con filtros: <em>Por revisar</em>, <em>Devueltas</em>, <em>Aprobadas</em> y <em>Todas</em>. Hay cuatro solicitudes ficticias; SOL-2026-0412 es la del caso.</li>
+  <li>Al elegir una solicitud se ven los datos del estudiante, todas las versiones de la constancia y la vista previa. <strong>Comparar con v1</strong> pone las dos versiones lado a lado. <strong>Abrir</strong> muestra el archivo completo en otra pestaña.</li>
+  <li>En <strong>Decisión</strong>: <em>Aprobar solicitud</em> o <em>Devolver al estudiante</em>.</li>
+</ol>
+<div class="ancha">
+  <img src="img/09-devolver.jpg" alt="Devolver con motivo">
+  <p class="pie-img">Al devolver se elige el motivo. El estudiante lo verá como alerta superior la próxima vez que abra la aplicación.</p>
+</div>
+
+<h2 class="salto">7. Pruebas con 4 usuarios</h2>
+<p>El prototipo registra solo, y de forma anónima, cómo le fue a cada participante. Se recomienda 2 participantes en computadora y 2 en celular.</p>
+<h3>Antes de empezar</h3>
+<ul>
+  <li>Levantar el sistema con <code>npm run dev</code> y verificar que el celular abre la página.</li>
+  <li>Pasar los archivos de prueba al celular.</li>
+  <li>Abrir <code>/pruebas</code> en la computadora del observador.</li>
+</ul>
+<h3>Con cada participante</h3>
+<ol>
+  <li>En <code>/pruebas</code> elegir el dispositivo y pulsar <strong>Reiniciar caso e iniciar prueba</strong>. (También sirve el enlace discreto <em>Reiniciar caso de prueba</em> al pie de la vista estudiante: detecta solo si es celular o computadora).</li>
+  <li>Entregar el dispositivo con la vista estudiante abierta y la consigna: <em>“Tu constancia fue devuelta. Corrígela y vuelve a enviar la solicitud.”</em> No indicar qué tocar.</li>
+  <li>El tiempo arranca cuando el participante abre la vista y termina cuando reenvía. Se cuentan los avisos de duplicado, peso y formato, y cuántas veces usó la X.</li>
+  <li>Si el participante abandona, pulsar <strong>Marcar no completó</strong>.</li>
+  <li>Escribir observaciones en la fila (se guardan al salir del campo).</li>
+</ol>
+<div class="ancha">
+  <img src="img/10-pruebas.jpg" alt="Panel de pruebas">
+  <p class="pie-img">Resumen: participantes, porcentaje que completó la tarea, tiempo promedio y avisos de validación.</p>
+</div>
+<p><strong>Descargar CSV</strong> genera <code>4_Pruebas_Usuarios_4.csv</code>, que abre directamente en Excel en español, listo para pegar en la hoja del informe.</p>
+
+<h2>8. Integración del Indicador 3 (Compañero #4)</h2>
+<p>El flujo respeta el orden Indicador 1 → 2A → 2B → 3. El Indicador 3 se monta únicamente cuando 2B emite el éxito.</p>
+<ul>
+  <li><strong>Componente:</strong> <code>frontend/app/Indicador3.tsx</code>. Recibe <code>datos</code> con nombre, tamaño, hash, versión e identificador del archivo validado y el estado de SOL-2026-0412.</li>
+  <li><strong>Evento:</strong> <code>window.addEventListener('indicador3:listo', e =&gt; e.detail)</code>.</li>
+  <li><strong>API:</strong> <code>POST /api/solicitudes/SOL-2026-0412/reenviar</code> con <code>{ "constanciaId": n }</code>.</li>
+</ul>
+<p>No se debe quitar el bloqueo por bytes + SHA-256 ni el límite de 5 MB.</p>
+
+<h2>9. Problemas frecuentes</h2>
+<table>
+  <tr><th>Problema</th><th>Solución</th></tr>
+  <tr><td>El celular no abre la página</td><td>Misma WiFi, usar la IP de la PC (no “localhost”), permitir Node.js en el firewall.</td></tr>
+  <tr><td>“No se pudo conectar con el servidor”</td><td>La API (puerto 3001) se cerró. Volver a ejecutar <code>npm run dev</code>.</td></tr>
+  <tr><td>La solicitud ya está “En revisión” o “Aprobada”</td><td>Usar <em>Reiniciar caso de prueba</em>.</td></tr>
+  <tr><td>Quiero empezar con la base limpia</td><td>Cerrar el sistema y borrar <code>backend/data.sqlite</code>; se recrea al iniciar.</td></tr>
+  <tr><td>La vista previa del PDF no aparece</td><td>El PDF puede estar dañado; probar con otro o con una foto.</td></tr>
+</table>
+
+<h2>10. Referencia técnica</h2>
+<table>
+  <tr><th>Parte</th><th>Tecnología</th><th>Ubicación</th></tr>
+  <tr><td>Web</td><td>Next.js 16 + React 19 + TypeScript, pdf.js para vistas previas</td><td><code>frontend/app</code></td></tr>
+  <tr><td>API</td><td>NestJS 11 + TypeScript</td><td><code>backend/src</code></td></tr>
+  <tr><td>Base de datos</td><td>SQLite (módulo nativo <code>node:sqlite</code>)</td><td><code>backend/data.sqlite</code></td></tr>
+  <tr><td>Archivos subidos</td><td>Disco local</td><td><code>backend/uploads</code></td></tr>
+</table>
+<p><strong>Tablas:</strong> <code>solicitudes</code>, <code>constancias</code> (todas las versiones con tamaño y SHA-256), <code>historial</code>, <code>pruebas</code>.</p>
+<table>
+  <tr><th>Método</th><th>Ruta</th><th>Uso</th></tr>
+  <tr><td>GET</td><td>/api/solicitudes</td><td>Bandeja del validador</td></tr>
+  <tr><td>GET</td><td>/api/solicitudes/:id</td><td>Detalle, versiones e historial</td></tr>
+  <tr><td>POST</td><td>/api/solicitudes/:id/constancia</td><td>Subir archivo (valida formato, peso, bytes y SHA-256)</td></tr>
+  <tr><td>POST</td><td>/api/solicitudes/:id/reenviar</td><td>Indicador 3</td></tr>
+  <tr><td>POST</td><td>/api/solicitudes/:id/aprobar · /devolver</td><td>Decisión del validador</td></tr>
+  <tr><td>GET</td><td>/api/constancias/:id/archivo</td><td>Ver un archivo</td></tr>
+  <tr><td>GET · POST · PATCH · DELETE</td><td>/api/pruebas · /evento · /csv</td><td>Registro de pruebas de usuario</td></tr>
+  <tr><td>POST</td><td>/api/reset</td><td>Reiniciar datos sin abrir registro de prueba</td></tr>
+</table>
+<p>En computadora la huella SHA-256 se calcula con la Web Crypto API del navegador. En el celular, como se entra por la IP de la red (sin HTTPS), el navegador no ofrece esa función y se usa la librería <code>js-sha256</code>; el resultado es idéntico.</p>
+
+</body>
+</html>
