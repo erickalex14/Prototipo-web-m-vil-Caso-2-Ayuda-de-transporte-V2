@@ -51,15 +51,15 @@ export default function EstudiantePage() {
   async function procesar(file: File | undefined) {
     if (!file || !sol) return;
     limpiar();
-    setSel({ file, url: URL.createObjectURL(file) });
     setCarga({ tipo: 'revisando' });
 
     // Indicador 2B: validación silenciosa en el navegador (formato, peso, bytes y SHA-256)
     const error = await validarArchivo(file, sol.anterior);
-    if (error) {
-      registrar(error.tipo);
-      return setCarga({ tipo: 'error', msg: error.msg });
-    }
+    if (error) registrar(error.tipo);
+    // Caso de error intencional: más de 5 MB o formato no válido no se sube ni se previsualiza, solo se avisa
+    if (error && error.tipo !== 'duplicado') return setCarga({ tipo: 'error', msg: error.msg });
+    setSel({ file, url: URL.createObjectURL(file) });
+    if (error) return setCarga({ tipo: 'error', msg: error.msg });
     // El servidor repite la validación antes de guardar
     try {
       const datos = await subirArchivo<ArchivoValidado>(`/solicitudes/${sol.id}/constancia`, file, (pct) => setCarga({ tipo: 'subiendo', pct }));
@@ -171,6 +171,8 @@ export default function EstudiantePage() {
               <input ref={inputArchivo} type="file" accept="application/pdf,image/jpeg,image/png" hidden onChange={elegir} />
               <input ref={inputCamara} type="file" accept="image/*" capture="environment" hidden onChange={elegir} />
 
+              {!sel && carga?.tipo === 'revisando' && <p className="suave">Revisando el archivo…</p>}
+              {!sel && carga?.tipo === 'error' && <Aviso tipo="error">{carga.msg}</Aviso>}
               {!sel ? (
                 <div
                   className={`zona ${arrastrando ? 'zona-activa' : ''}`}
